@@ -1,0 +1,18 @@
+# Dolibarr language file - fr_FR - simpleqrbill
+SimpleQrBillSetup = Configuration du QR-facture suisse
+SimpleQrBillAccounts = Comptes bancaires concernés
+SimpleQrBillAccountsHelp = La page QR est ajoutée uniquement aux factures dont le compte bancaire est l'un de ceux-ci (IBAN suisse classique, pas de QR-IBAN)
+SimpleQrBillNoIban = pas d'IBAN
+SimpleQrBillBadIban = IBAN absent ou invalide (CH/LI requis) : aucune page QR ne sera ajoutée
+SimpleQrBillIsQrIban = QR-IBAN détecté : il exige une référence QR, ce module est prévu pour un IBAN classique
+SimpleQrBillRefType = Référence de paiement
+SimpleQrBillRefTypeHelp = SCOR permet de retrouver la facture dans les écritures bancaires
+SimpleQrBillRefScor = Référence créancier (SCOR, RF...) tirée du n° de facture
+SimpleQrBillRefNon = Aucune référence
+SimpleQrBillAddInfo = Informations supplémentaires
+SimpleQrBillAddInfoHelp = Imprime « Facture <n°> » dans le message (toujours actif sans référence)
+SimpleQrBillHeaderHeight = Hauteur de l'entête repris
+SimpleQrBillHeaderHeightHelp = Partie haute de la page 1 de la facture reproduite sur la page QR (logo, adresses, n° et dates). 0 = page QR sans entête. À ajuster selon le modèle PDF
+SimpleQrBillCutLines = Lignes de découpe
+SimpleQrBillCutLinesHelp = Traits pointillés et mention « Séparer avant le versement » (utile si la page est imprimée sur papier non perforé)
+SimpleQrBillCoreWarning = L'option du cœur « QR code suisse en bas de page » (INVOICE_ADD_SWISS_QR_CODE) est active : elle ferait double emploi avec ce module

@@ -1,0 +1,18 @@
+# Dolibarr language file - en_US - simpleqrbill
+SimpleQrBillSetup = Swiss QR-bill setup
+SimpleQrBillAccounts = Bank accounts concerned
+SimpleQrBillAccountsHelp = The QR page is added only to invoices whose bank account is one of these (regular Swiss IBAN, no QR-IBAN)
+SimpleQrBillNoIban = no IBAN
+SimpleQrBillBadIban = IBAN missing or invalid (CH/LI required): no QR page will be added
+SimpleQrBillIsQrIban = QR-IBAN detected: it requires a QR reference, this module is meant for a regular IBAN
+SimpleQrBillRefType = Payment reference
+SimpleQrBillRefTypeHelp = SCOR lets you match the invoice in bank statements
+SimpleQrBillRefScor = Creditor reference (SCOR, RF...) built from the invoice number
+SimpleQrBillRefNon = No reference
+SimpleQrBillAddInfo = Additional information
+SimpleQrBillAddInfoHelp = Prints "Invoice <ref>" in the message (always on without reference)
+SimpleQrBillHeaderHeight = Height of the repeated header
+SimpleQrBillHeaderHeightHelp = Top part of invoice page 1 reproduced on the QR page (logo, addresses, number and dates). 0 = QR page without header. Adjust to your PDF model
+SimpleQrBillCutLines = Cut lines
+SimpleQrBillCutLinesHelp = Dashed lines and "Separate before paying in" (useful when printed on non-perforated paper)
+SimpleQrBillCoreWarning = The core option "Swiss QR code at bottom of page" (INVOICE_ADD_SWISS_QR_CODE) is enabled: it duplicates this module
