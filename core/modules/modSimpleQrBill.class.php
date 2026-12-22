@@ -47,10 +47,10 @@ class modSimpleQrBill extends DolibarrModules
 		}
 		$this->module_position = '90';
 		$this->name = preg_replace('/^mod/i', '', get_class($this));
-		$this->description = 'Ajoute un bulletin de versement QR suisse (QR-facture) aux PDF de facture, avec un IBAN classique';
-		$this->descriptionlong = 'Ajoute au PDF des factures une dernière page « Section paiement + Récépissé » avec QR code suisse (adresses structurées, référence SCOR), sans QR-IBAN ni bibliothèque externe.';
+		$this->description = 'ModuleSimpleQrBillDesc';	// translated in langs/
+		$this->descriptionlong = 'ModuleSimpleQrBillDesc';	// README-xx.md is shown when present
 		$this->editor_name = 'SimpleQrBill';
-		$this->version = '1.1.0';
+		$this->version = '1.2.0';
 		$this->const_name = 'MAIN_MODULE_' . strtoupper($this->name);
 		$this->picto = 'bill';
 

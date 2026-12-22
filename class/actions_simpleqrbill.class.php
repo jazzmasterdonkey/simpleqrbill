@@ -90,7 +90,7 @@ class ActionsSimpleQrBill extends CommonHookActions
 		} catch (Throwable $e) {
 			dol_syslog('SimpleQrBill: ' . $e->getMessage(), LOG_WARNING);
 			if (function_exists('setEventMessages')) {
-				setEventMessages('QR-bill : ' . $e->getMessage(), null, 'warnings');
+				setEventMessages(SimpleQrBill::msg('SimpleQrBillWarning', $e->getMessage()), null, 'warnings');
 			}
 		}
 		return 0;

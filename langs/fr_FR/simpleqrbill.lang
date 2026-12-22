@@ -1,5 +1,5 @@
 # Dolibarr language file - fr_FR - simpleqrbill
-SimpleQrBillSetup = Configuration du QR-facture suisse
+SimpleQrBillSetup = Configuration de la QR-facture suisse
 SimpleQrBillAccounts = Comptes bancaires concernés
 SimpleQrBillAccountsHelp = La page QR est ajoutée uniquement aux factures dont le compte bancaire est l'un de ceux-ci (IBAN suisse classique, pas de QR-IBAN)
 SimpleQrBillNoIban = pas d'IBAN
@@ -14,5 +14,20 @@ SimpleQrBillAddInfoHelp = Imprime « Facture <n°> » dans le message (toujours 
 SimpleQrBillHeaderHeight = Hauteur de l'entête repris
 SimpleQrBillHeaderHeightHelp = Partie haute de la page 1 de la facture reproduite sur la page QR (logo, adresses, n° et dates). 0 = page QR sans entête. À ajuster selon le modèle PDF
 SimpleQrBillCutLines = Lignes de découpe
-SimpleQrBillCutLinesHelp = Traits pointillés et mention « Séparer avant le versement » (utile si la page est imprimée sur papier non perforé)
+SimpleQrBillCutLinesHelp = Traits pointillés et mention « À détacher avant le versement » (utile si la page est imprimée sur papier non perforé)
 SimpleQrBillCoreWarning = L'option du cœur « QR code suisse en bas de page » (INVOICE_ADD_SWISS_QR_CODE) est active : elle ferait double emploi avec ce module
+ModuleSimpleQrBillDesc = Ajoute une QR-facture suisse (récépissé et section paiement) aux PDF de facture, avec un IBAN classique
+SimpleQrBillWarning = QR-facture : %s
+SimpleQrBillErrorIban = IBAN invalide (CH/LI, 21 caractères) : %s
+SimpleQrBillErrorQrIban = Un QR-IBAN exige une référence QR : ce module est prévu pour un IBAN classique
+SimpleQrBillErrorCreditor = Adresse du bénéficiaire incomplète (nom, code postal, localité et pays obligatoires)
+SimpleQrBillErrorCurrency = Monnaie %s non supportée : la QR-facture n'existe qu'en CHF et EUR
+SimpleQrBillErrorAmount = Montant hors limites : %s
+SimpleQrBillErrorPayloadTooLong = Contenu du QR code trop long
+SimpleQrBillErrorAccountNotFound = Compte bancaire introuvable
+SimpleQrBillErrorAccountIban = Le compte « %s » n'a pas d'IBAN suisse valide
+SimpleQrBillErrorPageFormat = Format de page non supporté (A4 requis)
+SimpleQrBillErrorPdfNotFound = PDF de la facture introuvable
+SimpleQrBillErrorTcpdi = Import de PDF indisponible (TCPDI désactivé : constante MAIN_DISABLE_TCPDI ?)
+SimpleQrBillErrorPdfEmpty = PDF de la facture vide
+SimpleQrBillErrorPdfWrite = Écriture du PDF impossible

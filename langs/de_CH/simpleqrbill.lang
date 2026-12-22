@@ -1,0 +1,6 @@
+# Dolibarr language file - de_CH - simpleqrbill
+SimpleQrBillAddInfoHelp = Druckt «Rechnung <Nr.>» in die Mitteilung (ohne Referenz immer aktiv)
+SimpleQrBillCutLinesHelp = Gestrichelte Linien und Hinweis «Vor der Einzahlung abzutrennen» (nützlich beim Druck auf nicht perforiertes Papier)
+SimpleQrBillCoreWarning = Die Dolibarr-Option «Schweizer QR-Code am Seitenende» (INVOICE_ADD_SWISS_QR_CODE) ist aktiv: Sie überschneidet sich mit diesem Modul
+SimpleQrBillErrorAmount = Betrag ausserhalb des zulässigen Bereichs: %s
+SimpleQrBillErrorAccountIban = Das Konto «%s» hat keine gültige Schweizer IBAN

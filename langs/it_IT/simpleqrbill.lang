@@ -1,0 +1,33 @@
+# Dolibarr language file - it_IT - simpleqrbill
+SimpleQrBillSetup = Configurazione della QR-fattura svizzera
+SimpleQrBillAccounts = Conti bancari interessati
+SimpleQrBillAccountsHelp = La pagina QR viene aggiunta solo alle fatture il cui conto bancario è tra quelli selezionati (IBAN svizzero normale, non QR-IBAN)
+SimpleQrBillNoIban = nessun IBAN
+SimpleQrBillBadIban = IBAN mancante o non valido (CH/LI obbligatorio): non verrà aggiunta alcuna pagina QR
+SimpleQrBillIsQrIban = QR-IBAN rilevato: richiede un riferimento QR, questo modulo è previsto per un IBAN normale
+SimpleQrBillRefType = Riferimento di pagamento
+SimpleQrBillRefTypeHelp = SCOR permette di ritrovare la fattura nei movimenti bancari
+SimpleQrBillRefScor = Creditor Reference (SCOR, RF...) ricavata dal numero di fattura
+SimpleQrBillRefNon = Nessun riferimento
+SimpleQrBillAddInfo = Informazioni supplementari
+SimpleQrBillAddInfoHelp = Stampa «Fattura <n.>» nel messaggio (sempre attivo senza riferimento)
+SimpleQrBillHeaderHeight = Altezza dell'intestazione ripresa
+SimpleQrBillHeaderHeightHelp = Parte superiore della pagina 1 della fattura riprodotta sulla pagina QR (logo, indirizzi, numero e date). 0 = pagina QR senza intestazione. Da adattare al modello PDF
+SimpleQrBillCutLines = Linee di taglio
+SimpleQrBillCutLinesHelp = Linee tratteggiate e dicitura «Da staccare prima del versamento» (utile per la stampa su carta non perforata)
+SimpleQrBillCoreWarning = L'opzione di Dolibarr «Codice QR svizzero in fondo alla pagina» (INVOICE_ADD_SWISS_QR_CODE) è attiva: è un doppione di questo modulo
+ModuleSimpleQrBillDesc = Aggiunge ai PDF delle fatture una QR-fattura svizzera (ricevuta e sezione pagamento) con un IBAN normale
+SimpleQrBillWarning = QR-fattura: %s
+SimpleQrBillErrorIban = IBAN non valido (CH/LI, 21 caratteri): %s
+SimpleQrBillErrorQrIban = Un QR-IBAN richiede un riferimento QR: questo modulo è previsto per un IBAN normale
+SimpleQrBillErrorCreditor = Indirizzo del beneficiario incompleto (nome, NPA, località e Paese sono obbligatori)
+SimpleQrBillErrorCurrency = Valuta %s non supportata: la QR-fattura esiste solo in CHF ed EUR
+SimpleQrBillErrorAmount = Importo fuori dai limiti: %s
+SimpleQrBillErrorPayloadTooLong = Il contenuto del codice QR è troppo lungo
+SimpleQrBillErrorAccountNotFound = Conto bancario non trovato
+SimpleQrBillErrorAccountIban = Il conto «%s» non ha un IBAN svizzero valido
+SimpleQrBillErrorPageFormat = Formato di pagina non supportato (A4 obbligatorio)
+SimpleQrBillErrorPdfNotFound = PDF della fattura non trovato
+SimpleQrBillErrorTcpdi = Importazione PDF non disponibile (TCPDI disattivato: costante MAIN_DISABLE_TCPDI?)
+SimpleQrBillErrorPdfEmpty = Il PDF della fattura è vuoto
+SimpleQrBillErrorPdfWrite = Impossibile scrivere il PDF

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+- New languages: German (`de_DE`, with Swiss variants in `de_CH`) and Italian (`it_IT`, also used for `it_CH`), with a README in each.
+- Error messages and module description were hard-coded in French: now translated in all languages.
+- Slip headings aligned with the official SIX wording: "Informazioni supplementari" (it), "À détacher avant le versement" (fr).
+
 ## 1.1.0
 - Copyright: jazzmasterdonkey.
 - Public release preparation: GPL-3.0-or-later `LICENSE`, SPDX headers, bilingual README.
