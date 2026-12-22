@@ -5,6 +5,8 @@ Aucun compte QR-IBAN nécessaire, aucune bibliothèque externe, licence GPL-3.0-
 
 *English: see [README.md](README.md).*
 
+![Page QR-facture générée par le module (données fictives)](docs/screenshot.png)
+
 ## Fonctionnement
 Quand le PDF d'une facture est généré et que le **compte bancaire de la facture** fait partie de ceux cochés dans la configuration,
 une dernière page est ajoutée : l'entête de la facture (page 1 : logo, adresses, numéro, dates) puis, en bas, la QR-facture (210 x 105 mm).
@@ -34,6 +36,8 @@ Désactiver l'option expérimentale du cœur `INVOICE_ADD_SWISS_QR_CODE` si elle
 - Vérifier que votre modèle PDF de facture appelle le hook `afterPDFCreation` (les modèles standard `sponge`/`crabe` le font ; certains modèles tiers non).
 
 ## Limites connues
+> **Avertissement :** fourni tel quel, sans garantie (GPL-3.0). Il produit un document de paiement : **scannez toujours le QR code de votre première facture avec votre application bancaire et vérifiez IBAN, montant et adresses avant de l'envoyer à un client.**
+
 - La QR-facture est sur une **page dédiée en fin de PDF** (pas en bas de la dernière page de la facture).
 - L'entête est reproduit en **rognant la page 1** : la partie masquée reste présente dans le fichier PDF (texte sélectionnable/extractible).
 - CHF et EUR uniquement ; **IBAN classique uniquement** (un QR-IBAN est refusé, utiliser le module SwissBanking pour les références QRR).
