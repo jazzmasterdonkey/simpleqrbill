@@ -27,7 +27,7 @@ $long = $d; $long['lang'] = 'de'; $long['debtor'] = null; $long['reftype'] = 'NO
 $long['creditor']['name'] = "Association des amis du Petit Marche de l'Exemple Sarl & Cie"; $long['creditor']['street'] = 'Chemin de la Grande Fontaine du Test'; $long['creditor']['no'] = '18b';
 $variants['v2_de_long_nodebtor_cutlines'] = array($long, '85', '1');
 $it = $d; $it['lang'] = 'it'; $it['currency'] = 'EUR'; $it['amount'] = 0.05; $it['debtor'] = array('name' => "Cafe de l'Union - Muller & Sohne GmbH", 'street' => 'Hauptstrasse', 'no' => '12', 'zip' => '8001', 'town' => 'Zurich', 'country' => 'DE');
-$variants['v3_it_eur_foreign_noheader'] = array($it, '0', '0');
+$variants['v3_it_eur_foreign_noheader'] = array($it, '0', '1');
 foreach ($variants as $name => $v) {
 	$TESTCONF['SIMPLEQRBILL_HEADER_HEIGHT'] = $v[1]; $TESTCONF['SIMPLEQRBILL_CUTLINES'] = $v[2];
 	$f = TESTOUT.'/'.$name.'.pdf';

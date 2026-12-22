@@ -29,13 +29,13 @@ class SimpleQrBill
 		'fr' => array('receipt' => 'Récépissé', 'payment' => 'Section paiement', 'account' => 'Compte / Payable à',
 			'reference' => 'Référence', 'additional' => 'Informations supplémentaires', 'payableby' => 'Payable par',
 			'payablebyname' => 'Payable par (nom/adresse)', 'currency' => 'Monnaie', 'amount' => 'Montant',
-			'acceptance' => 'Point de dépôt', 'separate' => 'Séparer avant le versement', 'invoice' => 'Facture'),
+			'acceptance' => 'Point de dépôt', 'separate' => 'À détacher avant le versement', 'invoice' => 'Facture'),
 		'de' => array('receipt' => 'Empfangsschein', 'payment' => 'Zahlteil', 'account' => 'Konto / Zahlbar an',
 			'reference' => 'Referenz', 'additional' => 'Zusätzliche Informationen', 'payableby' => 'Zahlbar durch',
 			'payablebyname' => 'Zahlbar durch (Name/Adresse)', 'currency' => 'Währung', 'amount' => 'Betrag',
 			'acceptance' => 'Annahmestelle', 'separate' => 'Vor der Einzahlung abzutrennen', 'invoice' => 'Rechnung'),
 		'it' => array('receipt' => 'Ricevuta', 'payment' => 'Sezione pagamento', 'account' => 'Conto / Pagabile a',
-			'reference' => 'Riferimento', 'additional' => 'Informazioni aggiuntive', 'payableby' => 'Pagabile da',
+			'reference' => 'Riferimento', 'additional' => 'Informazioni supplementari', 'payableby' => 'Pagabile da',
 			'payablebyname' => 'Pagabile da (nome/indirizzo)', 'currency' => 'Valuta', 'amount' => 'Importo',
 			'acceptance' => 'Punto di accettazione', 'separate' => 'Da staccare prima del versamento', 'invoice' => 'Fattura'),
 		'en' => array('receipt' => 'Receipt', 'payment' => 'Payment part', 'account' => 'Account / Payable to',
@@ -61,6 +61,23 @@ class SimpleQrBill
 	{
 		$c = strtolower(substr((string) $code, 0, 2));
 		return isset(self::$labels[$c]) ? $c : 'en';
+	}
+
+	/**
+	 * Message in the language of the user (langs/xx_XX/simpleqrbill.lang).
+	 *
+	 * @param  string $key   Translation key
+	 * @param  string $param Value of %s
+	 * @return string
+	 */
+	public static function msg($key, $param = '')
+	{
+		global $langs;
+		if (!is_object($langs)) {
+			return trim($key . ' ' . $param);
+		}
+		$langs->load('simpleqrbill@simpleqrbill');
+		return $langs->transnoentitiesnoconv($key, $param);
 	}
 
 	/**
@@ -199,10 +216,10 @@ class SimpleQrBill
 	{
 		$iban = self::normalizeIban($d['iban']);
 		if (!self::isValidSwissIban($iban)) {
-			throw new InvalidArgumentException('IBAN invalide (CH/LI, 21 caractères) : ' . $iban);
+			throw new InvalidArgumentException(self::msg('SimpleQrBillErrorIban', $iban));
 		}
 		if (self::isQrIban($iban)) {
-			throw new InvalidArgumentException('Un QR-IBAN exige une référence QR : ce module est prévu pour un IBAN classique.');
+			throw new InvalidArgumentException(self::msg('SimpleQrBillErrorQrIban'));
 		}
 		$c = $d['creditor'];
 		$cn = self::clean($c['name'], 70);
@@ -210,14 +227,14 @@ class SimpleQrBill
 		$ct = self::clean($c['town'], 35);
 		$cc = strtoupper(substr(self::clean($c['country'], 2), 0, 2));
 		if ($cn === '' || $cz === '' || $ct === '' || strlen($cc) != 2) {
-			throw new InvalidArgumentException('Adresse du bénéficiaire incomplète (nom, code postal, localité et pays obligatoires).');
+			throw new InvalidArgumentException(self::msg('SimpleQrBillErrorCreditor'));
 		}
 		if (!in_array($d['currency'], array('CHF', 'EUR'), true)) {
-			throw new InvalidArgumentException('Monnaie non supportée : ' . $d['currency']);
+			throw new InvalidArgumentException(self::msg('SimpleQrBillErrorCurrency', $d['currency']));
 		}
 		$amount = round((float) $d['amount'], 2);
 		if ($amount < 0.01 || $amount > 999999999.99) {
-			throw new InvalidArgumentException('Montant hors limites : ' . $amount);
+			throw new InvalidArgumentException(self::msg('SimpleQrBillErrorAmount', (string) $amount));
 		}
 
 		$L = array('SPC', '0200', '1', $iban, 'S', $cn, self::clean($c['street'], 70), self::clean($c['no'], 16), $cz, $ct, $cc);
@@ -247,7 +264,7 @@ class SimpleQrBill
 		$L[] = 'EPD';
 		$payload = implode("\n", $L);
 		if (strlen($payload) > 997) {
-			throw new InvalidArgumentException('Contenu du QR code trop long.');
+			throw new InvalidArgumentException(self::msg('SimpleQrBillErrorPayloadTooLong'));
 		}
 		return $payload;
 	}
@@ -451,17 +468,17 @@ class SimpleQrBill
 			return null;
 		}
 		if (!in_array($cur, array('CHF', 'EUR'), true)) {
-			throw new RuntimeException('La facture est en ' . $cur . ' : le QR-bill n\'existe qu\'en CHF et EUR.');
+			throw new RuntimeException(self::msg('SimpleQrBillErrorCurrency', $cur));
 		}
 
 		require_once DOL_DOCUMENT_ROOT . '/compta/bank/class/account.class.php';
 		$acc = new Account($db);
 		if ($acc->fetch((int) $inv->fk_account) <= 0) {
-			throw new RuntimeException('Compte bancaire introuvable.');
+			throw new RuntimeException(self::msg('SimpleQrBillErrorAccountNotFound'));
 		}
 		$iban = self::normalizeIban($acc->iban);
 		if (!self::isValidSwissIban($iban)) {
-			throw new RuntimeException('Le compte "' . $acc->label . '" n\'a pas d\'IBAN suisse valide.');
+			throw new RuntimeException(self::msg('SimpleQrBillErrorAccountIban', $acc->label));
 		}
 
 		// Creditor = account holder if filled in, else own company
@@ -531,14 +548,14 @@ class SimpleQrBill
 		require_once DOL_DOCUMENT_ROOT . '/core/lib/pdf.lib.php';
 
 		if (abs($pageW - 210) > 0.5 || $pageH < 150) {
-			throw new RuntimeException('Format de page non supporté (A4 requis).');
+			throw new RuntimeException(self::msg('SimpleQrBillErrorPageFormat'));
 		}
 		if (!is_readable($file)) {
-			throw new RuntimeException('PDF de la facture introuvable.');
+			throw new RuntimeException(self::msg('SimpleQrBillErrorPdfNotFound'));
 		}
 		$pdf = pdf_getInstance(array($pageW, $pageH));
 		if (!method_exists($pdf, 'setSourceFile')) {
-			throw new RuntimeException('Import de PDF indisponible (TCPDI désactivé : constante MAIN_DISABLE_TCPDI ?).');
+			throw new RuntimeException(self::msg('SimpleQrBillErrorTcpdi'));
 		}
 		$pdf->setPrintHeader(false);
 		$pdf->setPrintFooter(false);
@@ -557,7 +574,7 @@ class SimpleQrBill
 
 		$n = $pdf->setSourceFile($file);
 		if ($n < 1) {
-			throw new RuntimeException('PDF de la facture vide.');
+			throw new RuntimeException(self::msg('SimpleQrBillErrorPdfEmpty'));
 		}
 		for ($i = 1; $i <= $n; $i++) {
 			$pdf->AddPage();
@@ -579,7 +596,7 @@ class SimpleQrBill
 		$pdf->Output($tmp, 'F');
 		if (!is_file($tmp) || filesize($tmp) < 500) {
 			@unlink($tmp);
-			throw new RuntimeException('Écriture du PDF impossible.');
+			throw new RuntimeException(self::msg('SimpleQrBillErrorPdfWrite'));
 		}
 		if (!@rename($tmp, $file)) {
 			@copy($tmp, $file);

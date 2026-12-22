@@ -3,7 +3,7 @@
 Module Dolibarr qui ajoute une **QR-facture suisse** (récépissé + section paiement avec QR code) aux PDF de facture, avec un **IBAN classique**.
 Aucun compte QR-IBAN nécessaire, aucune bibliothèque externe, licence GPL-3.0-or-later.
 
-*English: see [README.md](README.md).*
+*English: [README.md](README.md) · Deutsch: [README-de.md](README-de.md) · Italiano: [README-it.md](README-it.md)*
 
 ![Page QR-facture générée par le module (données fictives)](docs/screenshot.png)
 
@@ -16,6 +16,7 @@ une dernière page est ajoutée : l'entête de la facture (page 1 : logo, adress
 - Référence = référence créancier ISO 11649 (`RF..`, type SCOR) tirée du n° de facture, ou aucune (type NON).
 - Montant = reste à payer, en CHF ou EUR. Rien n'est ajouté aux brouillons, avoirs et factures soldées.
 - Adresses structurées uniquement (type S), obligatoire depuis novembre 2025. Textes en fr / de / it / en selon la langue du PDF.
+- Page de configuration et messages en français, anglais, allemand (variantes suisses comprises) et italien, selon la langue de l'utilisateur.
 
 ## Installation
 1. Copier le dossier `simpleqrbill` dans `htdocs/custom/` (ou y décompresser `module_simpleqrbill-x.y.z.zip`).

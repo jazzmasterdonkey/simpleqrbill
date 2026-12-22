@@ -1,0 +1,33 @@
+# Dolibarr language file - de_DE - simpleqrbill
+SimpleQrBillSetup = Einrichtung der Schweizer QR-Rechnung
+SimpleQrBillAccounts = Betroffene Bankkonten
+SimpleQrBillAccountsHelp = Die QR-Seite wird nur Rechnungen hinzugefügt, deren Bankkonto hier ausgewählt ist (normale Schweizer IBAN, keine QR-IBAN)
+SimpleQrBillNoIban = keine IBAN
+SimpleQrBillBadIban = IBAN fehlt oder ist ungültig (CH/LI erforderlich): Es wird keine QR-Seite hinzugefügt
+SimpleQrBillIsQrIban = QR-IBAN erkannt: Sie erfordert eine QR-Referenz, dieses Modul ist für eine normale IBAN vorgesehen
+SimpleQrBillRefType = Zahlungsreferenz
+SimpleQrBillRefTypeHelp = Mit SCOR lässt sich die Rechnung in den Kontobewegungen wiederfinden
+SimpleQrBillRefScor = Creditor Reference (SCOR, RF...), aus der Rechnungsnummer gebildet
+SimpleQrBillRefNon = Keine Referenz
+SimpleQrBillAddInfo = Zusätzliche Informationen
+SimpleQrBillAddInfoHelp = Druckt „Rechnung <Nr.>“ in die Mitteilung (ohne Referenz immer aktiv)
+SimpleQrBillHeaderHeight = Höhe des übernommenen Kopfbereichs
+SimpleQrBillHeaderHeightHelp = Oberer Teil der ersten Rechnungsseite, der auf der QR-Seite wiederholt wird (Logo, Adressen, Nummer und Daten). 0 = QR-Seite ohne Kopfbereich. An die PDF-Vorlage anpassen
+SimpleQrBillCutLines = Trennlinien
+SimpleQrBillCutLinesHelp = Gestrichelte Linien und Hinweis „Vor der Einzahlung abzutrennen“ (nützlich beim Druck auf nicht perforiertes Papier)
+SimpleQrBillCoreWarning = Die Dolibarr-Option „Schweizer QR-Code am Seitenende“ (INVOICE_ADD_SWISS_QR_CODE) ist aktiv: Sie überschneidet sich mit diesem Modul
+ModuleSimpleQrBillDesc = Fügt Rechnungs-PDFs eine Schweizer QR-Rechnung (Empfangsschein und Zahlteil) mit normaler IBAN hinzu
+SimpleQrBillWarning = QR-Rechnung: %s
+SimpleQrBillErrorIban = Ungültige IBAN (CH/LI, 21 Zeichen): %s
+SimpleQrBillErrorQrIban = Eine QR-IBAN erfordert eine QR-Referenz: Dieses Modul ist für eine normale IBAN vorgesehen
+SimpleQrBillErrorCreditor = Unvollständige Adresse des Zahlungsempfängers (Name, Postleitzahl, Ort und Land sind Pflichtangaben)
+SimpleQrBillErrorCurrency = Währung %s wird nicht unterstützt: QR-Rechnungen gibt es nur in CHF und EUR
+SimpleQrBillErrorAmount = Betrag außerhalb des zulässigen Bereichs: %s
+SimpleQrBillErrorPayloadTooLong = Der Inhalt des QR-Codes ist zu lang
+SimpleQrBillErrorAccountNotFound = Bankkonto nicht gefunden
+SimpleQrBillErrorAccountIban = Das Konto „%s“ hat keine gültige Schweizer IBAN
+SimpleQrBillErrorPageFormat = Seitenformat nicht unterstützt (A4 erforderlich)
+SimpleQrBillErrorPdfNotFound = Rechnungs-PDF nicht gefunden
+SimpleQrBillErrorTcpdi = PDF-Import nicht verfügbar (TCPDI deaktiviert: Konstante MAIN_DISABLE_TCPDI?)
+SimpleQrBillErrorPdfEmpty = Das Rechnungs-PDF ist leer
+SimpleQrBillErrorPdfWrite = Das PDF konnte nicht geschrieben werden
