@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- Code aligned with the Dolibarr development rules: Dolibarr functions for texts and files, documented functions. The QR-bill is unchanged.
+- Setup page: the label of a bank account is escaped in the warnings.
+
 ## 1.2.0
 - New languages: German (`de_DE`, with Swiss variants in `de_CH`) and Italian (`it_IT`, also used for `it_CH`), with a README in each.
 - Error messages and module description were hard-coded in French: now translated in all languages.
