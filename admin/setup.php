@@ -66,6 +66,9 @@ if (!$user->admin) {
 
 $action = GETPOST('action', 'aZ09');
 
+/*
+ * Actions
+ */
 if ($action == 'update') {
 	$accounts = GETPOST('accounts', 'array:int');
 	$accounts = is_array($accounts) ? implode(',', array_filter(array_map('intval', $accounts))) : '';
@@ -74,8 +77,8 @@ if ($action == 'update') {
 
 	$ok = dolibarr_set_const($db, 'SIMPLEQRBILL_ACCOUNTS', $accounts, 'chaine', 0, '', $conf->entity);
 	$ok = ($ok > 0) && dolibarr_set_const($db, 'SIMPLEQRBILL_REFTYPE', $reftype, 'chaine', 0, '', $conf->entity) > 0;
-	$ok = $ok && dolibarr_set_const($db, 'SIMPLEQRBILL_ADDINFO', GETPOST('addinfo', 'int') ? '1' : '0', 'chaine', 0, '', $conf->entity) > 0;
-	$ok = $ok && dolibarr_set_const($db, 'SIMPLEQRBILL_CUTLINES', GETPOST('cutlines', 'int') ? '1' : '0', 'chaine', 0, '', $conf->entity) > 0;
+	$ok = $ok && dolibarr_set_const($db, 'SIMPLEQRBILL_ADDINFO', GETPOSTINT('addinfo') ? '1' : '0', 'chaine', 0, '', $conf->entity) > 0;
+	$ok = $ok && dolibarr_set_const($db, 'SIMPLEQRBILL_CUTLINES', GETPOSTINT('cutlines') ? '1' : '0', 'chaine', 0, '', $conf->entity) > 0;
 	$ok = $ok && dolibarr_set_const($db, 'SIMPLEQRBILL_HEADER_HEIGHT', (string) $header, 'chaine', 0, '', $conf->entity) > 0;
 	if ($ok) {
 		setEventMessages($langs->trans('SetupSaved'), null, 'mesgs');
@@ -86,6 +89,10 @@ if ($action == 'update') {
 	exit;
 }
 
+/*
+ * View
+ */
+
 // Bank accounts
 $list = array();
 $status = array();
@@ -94,7 +101,7 @@ $resql = $db->query($sql);
 if ($resql) {
 	while ($o = $db->fetch_object($resql)) {
 		$iban = SimpleQrBill::normalizeIban($o->iban);
-		$list[$o->rowid] = $o->label . ($iban !== '' ? ' - ' . trim(chunk_split($iban, 4, ' ')) : ' - ' . $langs->trans('SimpleQrBillNoIban'));
+		$list[$o->rowid] = dol_escape_htmltag($o->label) . ($iban !== '' ? ' - ' . trim(chunk_split($iban, 4, ' ')) : ' - ' . $langs->trans('SimpleQrBillNoIban'));
 		if ($iban === '' || !SimpleQrBill::isValidSwissIban($iban)) {
 			$status[$o->rowid] = $langs->trans('SimpleQrBillBadIban');
 		} elseif (SimpleQrBill::isQrIban($iban)) {

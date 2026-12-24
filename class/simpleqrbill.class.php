@@ -59,7 +59,7 @@ class SimpleQrBill
 	 */
 	public static function lang($code)
 	{
-		$c = strtolower(substr((string) $code, 0, 2));
+		$c = dol_strtolower(dol_substr((string) $code, 0, 2));
 		return isset(self::$labels[$c]) ? $c : 'en';
 	}
 
@@ -98,7 +98,7 @@ class SimpleQrBill
 			$t = preg_replace('/[^\x20-\x7E]/', '', $s);
 		}
 		$t = trim(preg_replace('/ {2,}/', ' ', $t));
-		return function_exists('mb_substr') ? mb_substr($t, 0, $max, 'UTF-8') : substr($t, 0, $max);
+		return dol_substr($t, 0, $max, 'UTF-8');
 	}
 
 	/**
@@ -122,7 +122,7 @@ class SimpleQrBill
 	 */
 	public static function normalizeIban($iban)
 	{
-		return strtoupper(preg_replace('/\s+/', '', (string) $iban));
+		return dol_strtoupper(preg_replace('/\s+/', '', (string) $iban));
 	}
 
 	/**
@@ -137,7 +137,7 @@ class SimpleQrBill
 		if (!preg_match('/^(CH|LI)\d{2}[0-9A-Z]{17}$/', $iban)) {
 			return false;
 		}
-		$s = substr($iban, 4) . substr($iban, 0, 4);
+		$s = dol_substr($iban, 4) . dol_substr($iban, 0, 4);
 		$num = '';
 		foreach (str_split($s) as $c) {
 			$num .= ctype_digit($c) ? $c : (string) (ord($c) - 55);
@@ -153,7 +153,7 @@ class SimpleQrBill
 	 */
 	public static function isQrIban($iban)
 	{
-		$iid = (int) substr(self::normalizeIban($iban), 4, 5);
+		$iid = (int) dol_substr(self::normalizeIban($iban), 4, 5);
 		return $iid >= 30000 && $iid <= 31999;
 	}
 
@@ -166,11 +166,11 @@ class SimpleQrBill
 	 */
 	public static function creditorReference($ref)
 	{
-		$ref = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string) $ref));
+		$ref = dol_strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string) $ref));
 		if ($ref === '') {
 			return '';
 		}
-		$ref = substr($ref, -21);
+		$ref = dol_substr($ref, -21);
 		$num = '';
 		foreach (str_split($ref . 'RF00') as $c) {
 			$num .= ctype_digit($c) ? $c : (string) (ord($c) - 55);
@@ -225,8 +225,8 @@ class SimpleQrBill
 		$cn = self::clean($c['name'], 70);
 		$cz = self::clean($c['zip'], 16);
 		$ct = self::clean($c['town'], 35);
-		$cc = strtoupper(substr(self::clean($c['country'], 2), 0, 2));
-		if ($cn === '' || $cz === '' || $ct === '' || strlen($cc) != 2) {
+		$cc = dol_strtoupper(dol_substr(self::clean($c['country'], 2), 0, 2));
+		if ($cn === '' || $cz === '' || $ct === '' || dol_strlen($cc) != 2) {
 			throw new InvalidArgumentException(self::msg('SimpleQrBillErrorCreditor'));
 		}
 		if (!in_array($d['currency'], array('CHF', 'EUR'), true)) {
@@ -247,8 +247,8 @@ class SimpleQrBill
 			$dn = self::clean($db['name'], 70);
 			$dz = self::clean($db['zip'], 16);
 			$dt = self::clean($db['town'], 35);
-			$dc = strtoupper(substr(self::clean($db['country'], 2), 0, 2));
-			if ($dn !== '' && $dz !== '' && $dt !== '' && strlen($dc) == 2) {
+			$dc = dol_strtoupper(dol_substr(self::clean($db['country'], 2), 0, 2));
+			if ($dn !== '' && $dz !== '' && $dt !== '' && dol_strlen($dc) == 2) {
 				array_push($L, 'S', $dn, self::clean($db['street'], 70), self::clean($db['no'], 16), $dz, $dt, $dc);
 			} else {
 				$db = null;
@@ -263,7 +263,7 @@ class SimpleQrBill
 		$L[] = self::clean($d['message'], 140);
 		$L[] = 'EPD';
 		$payload = implode("\n", $L);
-		if (strlen($payload) > 997) {
+		if (strlen($payload) > 997) {	// limit of the QR code, in bytes
 			throw new InvalidArgumentException(self::msg('SimpleQrBillErrorPayloadTooLong'));
 		}
 		return $payload;
@@ -275,6 +275,15 @@ class SimpleQrBill
 
 	/**
 	 * Print a text whose baseline is at $base.
+	 *
+	 * @param  TCPDF  $pdf   PDF object
+	 * @param  float  $x     Left (mm), or right when $align is R
+	 * @param  float  $base  Baseline (mm)
+	 * @param  string $s     Text
+	 * @param  float  $size  Font size (pt)
+	 * @param  bool   $bold  Bold
+	 * @param  string $align L or R
+	 * @return void
 	 */
 	protected static function txt($pdf, $x, $base, $s, $size, $bold, $align = 'L')
 	{
@@ -288,6 +297,10 @@ class SimpleQrBill
 	/**
 	 * Wrap a text on a given width (mm).
 	 *
+	 * @param  TCPDF  $pdf   PDF object
+	 * @param  string $s     Text
+	 * @param  float  $width Width (mm)
+	 * @param  float  $size  Font size (pt)
 	 * @return string[]
 	 */
 	protected static function wrap($pdf, $s, $width, $size)
@@ -311,22 +324,32 @@ class SimpleQrBill
 	}
 
 	/**
+	 * Address lines of a creditor or debtor (street and number, then zip and town).
+	 *
+	 * @param  array    $a Address: street, no, zip, town, country
+	 * @return string[]
+	 */
+	protected static function addressLines($a)
+	{
+		$lines = array(trim($a['street'] . ' ' . $a['no']));
+		$zip = ($a['country'] != 'CH' && $a['country'] != 'LI' ? $a['country'] . '-' : '') . $a['zip'];
+		$lines[] = trim($zip . ' ' . $a['town']);
+		return array_values(array_filter($lines, 'strlen'));
+	}
+
+	/**
 	 * Lines of the "info" blocks.
 	 *
+	 * @param  array    $d              Data (see buildPayload())
+	 * @param  string[] $t              Labels in the language of the slip
+	 * @param  bool     $withAdditional With the additional information
 	 * @return array[] list of array(heading, lines|null, box)
 	 */
 	protected static function blocks($d, $t, $withAdditional)
 	{
 		$c = $d['creditor'];
-		$country = $c['country'];
-		$addr = function ($a) use ($country) {
-			$lines = array(trim($a['street'] . ' ' . $a['no']));
-			$zip = ($a['country'] != 'CH' && $a['country'] != 'LI' ? $a['country'] . '-' : '') . $a['zip'];
-			$lines[] = trim($zip . ' ' . $a['town']);
-			return array_values(array_filter($lines, 'strlen'));
-		};
 		$b = array();
-		$b[] = array($t['account'], array_merge(array(trim(chunk_split(self::normalizeIban($d['iban']), 4, ' '))), array($c['name']), $addr($c)), false);
+		$b[] = array($t['account'], array_merge(array(trim(chunk_split(self::normalizeIban($d['iban']), 4, ' '))), array($c['name']), self::addressLines($c)), false);
 		if ($d['reftype'] !== 'NON' && $d['ref'] !== '') {
 			$b[] = array($t['reference'], array(trim(chunk_split($d['ref'], 4, ' '))), false);
 		}
@@ -335,7 +358,7 @@ class SimpleQrBill
 		}
 		if (!empty($d['debtor']) && $d['debtor']['name'] !== '' && $d['debtor']['zip'] !== '' && $d['debtor']['town'] !== '') {
 			$db = $d['debtor'];
-			$b[] = array($t['payableby'], array_merge(array($db['name']), $addr($db)), false);
+			$b[] = array($t['payableby'], array_merge(array($db['name']), self::addressLines($db)), false);
 		} else {
 			$b[] = array($t['payablebyname'], null, true);
 		}
@@ -344,6 +367,20 @@ class SimpleQrBill
 
 	/**
 	 * Draw the information blocks of the receipt or of the payment part.
+	 *
+	 * @param  TCPDF   $pdf    PDF object
+	 * @param  float   $y0     Top of the slip on the page (mm)
+	 * @param  float   $x      Left (mm)
+	 * @param  float   $w      Width of the texts (mm)
+	 * @param  float   $y      Baseline of the first heading, from the top of the slip (mm)
+	 * @param  float   $hsize  Font size of the headings (pt)
+	 * @param  float   $vsize  Font size of the values (pt)
+	 * @param  float   $pitch  Line height (mm)
+	 * @param  array[] $blocks Blocks (see blocks())
+	 * @param  float   $boxw   Width of the empty box (mm)
+	 * @param  float   $boxh   Height of the empty box (mm)
+	 * @param  float   $ymax   Lowest position allowed (mm)
+	 * @return void
 	 */
 	protected static function flow($pdf, $y0, $x, $w, $y, $hsize, $vsize, $pitch, $blocks, $boxw, $boxh, $ymax = 66.0)
 	{
@@ -546,6 +583,7 @@ class SimpleQrBill
 	public static function appendSlipPage($file, array $d, $pageW, $pageH, array $meta = array())
 	{
 		require_once DOL_DOCUMENT_ROOT . '/core/lib/pdf.lib.php';
+		require_once DOL_DOCUMENT_ROOT . '/core/lib/files.lib.php';
 
 		if (abs($pageW - 210) > 0.5 || $pageH < 150) {
 			throw new RuntimeException(self::msg('SimpleQrBillErrorPageFormat'));
@@ -594,13 +632,13 @@ class SimpleQrBill
 
 		$tmp = $file . '.qrbill.tmp';
 		$pdf->Output($tmp, 'F');
-		if (!is_file($tmp) || filesize($tmp) < 500) {
-			@unlink($tmp);
+		if (!dol_is_file($tmp) || dol_filesize($tmp) < 500) {
+			dol_delete_file($tmp, 1, 1, 1);
 			throw new RuntimeException(self::msg('SimpleQrBillErrorPdfWrite'));
 		}
-		if (!@rename($tmp, $file)) {
-			@copy($tmp, $file);
-			@unlink($tmp);
+		if (!dol_move($tmp, $file, '0', 1, 0, 0)) {
+			dol_copy($tmp, $file, '0', 1);
+			dol_delete_file($tmp, 1, 1, 1);
 		}
 		if (function_exists('dolChmod')) {
 			dolChmod($file);

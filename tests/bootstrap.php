@@ -19,6 +19,10 @@ function getDolGlobalString($k, $d = '') { global $TESTCONF; return isset($TESTC
 function getDolGlobalInt($k, $d = 0) { global $TESTCONF; return isset($TESTCONF[$k]) ? (int) $TESTCONF[$k] : $d; }
 function dol_syslog($m, $l = 0) { }
 function dolChmod($f) { }
+function dol_substr($s, $start, $length = null, $enc = 'UTF-8') { return mb_substr($s, $start, $length, $enc ?: 'UTF-8'); }
+function dol_strlen($s, $enc = 'UTF-8') { return mb_strlen($s, $enc); }
+function dol_strtolower($s) { return mb_strtolower($s, 'UTF-8'); }
+function dol_strtoupper($s) { return mb_strtoupper($s, 'UTF-8'); }
 require dirname(__DIR__).'/class/simpleqrbill.class.php';
 
 // Fictitious data (official sample IBAN of the SIX / ISO 13616 documentation)
