@@ -69,7 +69,7 @@ class ActionsSimpleQrBill extends CommonHookActions
 
 		$inv = isset($parameters['object']) ? $parameters['object'] : null;
 		$file = isset($parameters['file']) ? $parameters['file'] : '';
-		if (!is_object($inv) || empty($inv->element) || $inv->element !== 'facture' || $file === '' || substr(strtolower($file), -4) !== '.pdf') {
+		if (!is_object($inv) || empty($inv->element) || $inv->element !== 'facture' || $file === '' || dol_substr(dol_strtolower($file), -4) !== '.pdf') {
 			return 0;
 		}
 

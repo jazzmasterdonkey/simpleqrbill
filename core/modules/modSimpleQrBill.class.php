@@ -40,7 +40,7 @@ class modSimpleQrBill extends DolibarrModules
 		// create the constant SIMPLEQRBILL_FAMILY with the section label (Home > Setup > Other setup).
 		$this->family = 'financial';
 		$family = trim(getDolGlobalString('SIMPLEQRBILL_FAMILY'));
-		$familykey = strtolower(preg_replace('/[^A-Za-z0-9_]/', '', $family));
+		$familykey = dol_strtolower(preg_replace('/[^A-Za-z0-9_]/', '', $family));
 		if ($familykey !== '') {
 			$this->family = $familykey;
 			$this->familyinfo = array($familykey => array('position' => '000', 'label' => $family));
@@ -50,8 +50,8 @@ class modSimpleQrBill extends DolibarrModules
 		$this->description = 'ModuleSimpleQrBillDesc';	// translated in langs/
 		$this->descriptionlong = 'ModuleSimpleQrBillDesc';	// README-xx.md is shown when present
 		$this->editor_name = 'SimpleQrBill';
-		$this->version = '1.2.0';
-		$this->const_name = 'MAIN_MODULE_' . strtoupper($this->name);
+		$this->version = '1.2.1';
+		$this->const_name = 'MAIN_MODULE_' . dol_strtoupper($this->name);
 		$this->picto = 'bill';
 
 		$this->module_parts = array(
