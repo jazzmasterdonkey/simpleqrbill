@@ -25,7 +25,7 @@ oben der Kopfbereich der Rechnung (Seite 1: Logo, Adressen, Nummer, Daten), unte
 
 Die experimentelle Dolibarr-Option `INVOICE_ADD_SWISS_QR_CODE` deaktivieren, falls sie aktiv war. 
 ### Updates
-Ab Version 1.2.2 meldet die Update-Prüfung in der Modulliste von Dolibarr neue Versionen (sie liest die Datei `VERSION` auf GitHub, der Server braucht also Internetzugang). Sie installiert sie nicht: Zip aus den [Releases](https://github.com/jazzmasterdonkey/simpleqrbill/releases) herunterladen, Ordner ersetzen, dann das Modul deaktivieren und wieder aktivieren.
+Ab Version 1.2.2 meldet die Update-Prüfung in der Modulliste von Dolibarr neue Versionen (sie liest die Datei `version.txt` des neuesten GitHub-Releases, der Server braucht also Internetzugang). Sie installiert sie nicht: Zip aus den [Releases](https://github.com/jazzmasterdonkey/simpleqrbill/releases) herunterladen, Ordner ersetzen, dann das Modul deaktivieren und wieder aktivieren.
 
 ### Einstellungen
 - **Höhe des übernommenen Kopfbereichs** (mm, Standard 85): oberer Teil von Seite 1, der auf der QR-Seite wiederholt wird. Er muss die Adressen abdecken und vor der Positionstabelle enden (an die PDF-Vorlage anpassen).

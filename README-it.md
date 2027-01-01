@@ -25,7 +25,7 @@ in alto l'intestazione della fattura (pagina 1: logo, indirizzi, numero, date), 
 
 Disattivare l'opzione sperimentale di Dolibarr `INVOICE_ADD_SWISS_QR_CODE` se era attiva. 
 ### Aggiornamenti
-Dalla versione 1.2.2, la verifica degli aggiornamenti nell'elenco dei moduli di Dolibarr segnala le nuove versioni (legge il file `VERSION` su GitHub, quindi il server deve avere accesso a internet). Non le installa: scaricare lo zip dalle [release](https://github.com/jazzmasterdonkey/simpleqrbill/releases), sostituire la cartella, poi disattivare e riattivare il modulo.
+Dalla versione 1.2.2, la verifica degli aggiornamenti nell'elenco dei moduli di Dolibarr segnala le nuove versioni (legge il file `version.txt` dell'ultima release GitHub, quindi il server deve avere accesso a internet). Non le installa: scaricare lo zip dalle [release](https://github.com/jazzmasterdonkey/simpleqrbill/releases), sostituire la cartella, poi disattivare e riattivare il modulo.
 
 ### Impostazioni
 - **Altezza dell'intestazione ripresa** (mm, 85 per impostazione predefinita): parte superiore della pagina 1 riprodotta sulla pagina QR. Deve coprire gli indirizzi e fermarsi prima della tabella delle righe (da adattare al modello PDF).

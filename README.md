@@ -25,7 +25,7 @@ the header of the invoice (page 1: logo, addresses, number, dates), then, at the
 
 Disable the core experimental option `INVOICE_ADD_SWISS_QR_CODE` if it was on. 
 ### Updates
-From version 1.2.2, the "Check for updates" button of the Dolibarr module list reports new versions (it reads the `VERSION` file on GitHub, so the server needs internet access). It does not install them: download the zip from the [releases](https://github.com/jazzmasterdonkey/simpleqrbill/releases), replace the folder, then disable and enable the module.
+From version 1.2.2, the "Check for updates" button of the Dolibarr module list reports new versions (it reads the `version.txt` file of the latest GitHub release, so the server needs internet access). It does not install them: download the zip from the [releases](https://github.com/jazzmasterdonkey/simpleqrbill/releases), replace the folder, then disable and enable the module.
 
 ### Settings
 - **Header height** (mm, default 85): top part of page 1 repeated on the QR page. It must cover the addresses and stop before the lines table (adjust to your PDF template).
