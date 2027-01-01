@@ -34,4 +34,7 @@ foreach (array('qriban' => array('iban' => 'CH4431999123000889012'), 'usd' => ar
 $deb = array('name' => 'Client', 'street' => 'Rue 1', 'no' => '', 'zip' => '', 'town' => 'X', 'country' => 'CH');
 $l = explode("\n", SimpleQrBill::buildPayload(array_merge($base, array('debtor' => $deb))));
 ok('incomplete debtor omitted', $l[20] === '');
+$m = array();
+preg_match("/this->version = '([^']+)'/", file_get_contents(dirname(__DIR__).'/core/modules/modSimpleQrBill.class.php'), $m);
+ok('VERSION file = version of the module descriptor', trim(file_get_contents(dirname(__DIR__).'/VERSION')) === $m[1]);
 exit($fail ? 1 : 0);

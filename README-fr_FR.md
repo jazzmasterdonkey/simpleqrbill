@@ -23,7 +23,9 @@ une dernière page est ajoutée : l'entête de la facture (page 1 : logo, adress
 2. Activer le module, ouvrir sa configuration, cocher le ou les comptes bancaires.
 3. Le compte doit avoir un IBAN suisse/liechtensteinois valide et être sélectionné sur la facture.
 
-Désactiver l'option expérimentale du cœur `INVOICE_ADD_SWISS_QR_CODE` si elle était active. Après une mise à jour : désactiver puis réactiver le module.
+Désactiver l'option expérimentale du cœur `INVOICE_ADD_SWISS_QR_CODE` si elle était active. 
+### Mises à jour
+À partir de la version 1.2.2, le bouton de vérification des mises à jour de la liste des modules Dolibarr signale les nouvelles versions (il lit le fichier `VERSION` sur GitHub, le serveur doit donc avoir accès à internet). Il ne les installe pas : télécharger le zip depuis les [releases](https://github.com/jazzmasterdonkey/simpleqrbill/releases), remplacer le dossier, puis désactiver et réactiver le module.
 
 ### Réglages
 - **Hauteur de l'entête** (mm, 85 par défaut) : partie haute de la page 1 reproduite sur la page QR. Elle doit couvrir les adresses et s'arrêter avant le tableau des lignes (à ajuster selon le modèle PDF).

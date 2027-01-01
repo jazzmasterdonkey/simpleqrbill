@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2
+- New versions are now detected by "Check for updates" in the Dolibarr module list. Older versions cannot detect this one: install it by hand once.
+
 ## 1.2.1
 - Code aligned with the Dolibarr development rules: Dolibarr functions for texts and files, documented functions. The QR-bill is unchanged.
 - Setup page: the label of a bank account is escaped in the warnings.

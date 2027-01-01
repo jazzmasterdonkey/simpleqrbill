@@ -50,7 +50,9 @@ class modSimpleQrBill extends DolibarrModules
 		$this->description = 'ModuleSimpleQrBillDesc';	// translated in langs/
 		$this->descriptionlong = 'ModuleSimpleQrBillDesc';	// README-xx.md is shown when present
 		$this->editor_name = 'SimpleQrBill';
-		$this->version = '1.2.1';
+		$this->version = '1.2.2';	// keep the VERSION file identical
+		// Read by "Check for updates" in the module list. The file must always exist on main: Dolibarr would take a 404 page for a version.
+		$this->url_last_version = 'https://raw.githubusercontent.com/jazzmasterdonkey/simpleqrbill/main/VERSION';
 		$this->const_name = 'MAIN_MODULE_' . dol_strtoupper($this->name);
 		$this->picto = 'bill';
 
