@@ -40,4 +40,6 @@ jobs:
           fi
           sh build.sh
           zip="module_simpleqrbill-$version.zip"
-          gh release create "$version" "$zip" --target "$GITHUB_SHA" --title "simpleqrbill $version" --notes-file "$RUNNER_TEMP/notes.md"
+          # Read by Dolibarr to announce a new version (url_last_version)
+          printf '%s' "$version" > "$RUNNER_TEMP/version.txt"
+          gh release create "$version" "$zip" "$RUNNER_TEMP/version.txt" --target "$GITHUB_SHA" --title "simpleqrbill $version" --notes-file "$RUNNER_TEMP/notes.md"
